@@ -1,0 +1,3 @@
+requests>=2.31
+# opcional, para arrastar-e-largar a serio:
+# tkinterdnd2>=0.3
