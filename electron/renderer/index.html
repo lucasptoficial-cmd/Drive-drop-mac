@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-PT"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'">
+<title>Drive Drop</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+<header><h1>Drive Drop</h1><span id="session"></span><button id="logout" class="ghost hidden">Sair</button></header>
+
+<section id="login" class="card">
+  <h2>Login por SMS</h2>
+  <p class="warn">DEMO não envia SMS real: mostra o código localmente só para testar.
+  SMS real precisa do teu provider/servidor nas Definições (normalmente pago).</p>
+  <label>Número <input id="phone" placeholder="+351912345678" autocomplete="tel"></label>
+  <button id="sendCode">Enviar código</button>
+  <label>Código <input id="code" inputmode="numeric" placeholder="6 dígitos"></label>
+  <button id="verify" class="primary">Entrar</button>
+  <p id="loginMsg" class="msg"></p>
+</section>
+
+<main id="app" class="hidden">
+  <section class="card">
+    <h2>1. Ficheiros</h2>
+    <div id="drop">Arrasta ficheiros para aqui<br><small>ou</small><br><button id="choose">Escolher ficheiros…</button></div>
+    <ul id="files"></ul>
+  </section>
+  <section class="card">
+    <h2>2. Destino e espaço</h2>
+    <div id="dests"></div>
+    <button id="refreshSpace">Atualizar espaço (todos)</button>
+    <button id="testDest">Testar ligação</button>
+    <p id="spaceMsg" class="msg"></p>
+  </section>
+  <section class="card">
+    <button id="send" class="primary big">ENVIAR</button>
+    <progress id="bar" value="0" max="100"></progress>
+    <pre id="log"></pre>
+  </section>
+  <details class="card"><summary><b>Definições / Ligar drives</b></summary>
+    <p class="warn">Tokens guardados só neste Mac, em texto simples com permissões 600
+    na pasta de dados da app (<span id="userData"></span>). Nunca partilhes tokens/passwords/códigos.</p>
+    <div id="settings"></div>
+    <button id="saveCfg" class="primary">Guardar definições</button>
+    <button id="pickFolder">Escolher pasta local…</button>
+    <p class="msg" id="cfgMsg"></p>
+  </details>
+</main>
+<script src="renderer.js"></script>
+</body></html>

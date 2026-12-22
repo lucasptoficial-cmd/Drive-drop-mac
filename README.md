@@ -106,3 +106,43 @@ a outros sem avisos precisas conta Apple Developer (paga) + notarização.
 ```bash
 python3 test_core.py
 ```
+
+## Versão Electron + DMG (releases no GitHub)
+
+A versão Python/Tkinter continua na raiz. A versão **Electron** está em
+`electron/` (main + preload seguro com `contextIsolation` + renderer),
+com as mesmas funções: login SMS demo/provider, arrastar ficheiros,
+Telegram/Dropbox/Google Drive/WebDAV/pasta local, espaço
+total/usado/livre e uploads reais com os teus tokens.
+
+Tokens Electron: guardados em texto simples (permissões 600) em
+`config.json` na pasta de dados da app (`userData`, mostrada nas
+Definições). Nunca partilhes esse ficheiro nem os tokens.
+
+### Correr em desenvolvimento (Mac)
+```bash
+cd electron
+npm install
+npm start
+```
+
+### Fazer o DMG
+O DMG **não é construído aqui em Linux** — é construído no macOS pelo
+GitHub Actions (`.github/workflows/release.yml`, `macos-latest`,
+Electron Builder, alvo `dmg` **x64 Intel** para Ventura):
+
+1. Push do código para o GitHub.
+2. Cria uma tag, ex.: `git tag v1.0.0 && git push origin v1.0.0`
+   — ou no GitHub: Actions → “Release Drive Drop (DMG macOS x64)” →
+   Run workflow.
+3. O workflow faz `npm install` em `electron/`, constrói o DMG e
+   publica uma **GitHub Release** com o `.dmg` em anexo.
+4. Download: separador **Releases** do repositório → abre o DMG →
+   arrasta **Drive Drop** para Aplicações.
+
+Localmente num Mac também dá: `cd electron && npm install && npm run dist`
+(DMG em `electron/dist/`).
+
+> DMG **não assinado/notarizado** (sem conta Apple Developer paga):
+> na primeira abertura o Gatekeeper avisa — botão direito na app →
+> Abrir → Abrir. Isto é esperado; não é vírus, é falta de assinatura.
